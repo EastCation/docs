@@ -317,6 +317,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#冷热水与冰窖" class="md-nav__link">
+    <span class="md-ellipsis">
+      冷热水与冰窖
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#理智" class="md-nav__link">
     <span class="md-ellipsis">
       理智
@@ -525,6 +534,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#冷热水与冰窖" class="md-nav__link">
+    <span class="md-ellipsis">
+      冷热水与冰窖
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#理智" class="md-nav__link">
     <span class="md-ellipsis">
       理智
@@ -611,7 +629,7 @@
 <p><strong>生存要素（Survival Elements）</strong> 是面向 Minecraft <strong>26.3</strong> 的生存向模组，同时支持 <strong>Fabric</strong> 与 <strong>NeoForge</strong>。本页面向扩展开发者，介绍可用的扩展方式、数据与配置位置，以及各模块的行为约定。</p>
 <div class="admonition info">
 <p class="admonition-title">玩家安装说明</p>
-<p>普通玩家请直接从 <a href="https://github.com/EastCation/survival-elements/releases">GitHub Releases</a> 或 <a href="https://modrinth.com/mod/survival-elements">Modrinth</a> 下载对应加载器的 JAR。当前版本为 <strong>1.0.0</strong>。</p>
+<p>普通玩家请直接从 <a href="https://github.com/EastCation/survival-elements/releases">GitHub Releases</a> 或 <a href="https://modrinth.com/mod/survival-elements">Modrinth</a> 下载对应加载器的 JAR。当前版本为 <strong>1.1.0</strong>。</p>
 </div>
 <h2 id="环境要求">环境要求</h2>
 <table>
@@ -723,6 +741,15 @@
 <h2 id="模块概览">模块概览</h2>
 <h3 id="体温与湿度">体温与湿度</h3>
 <p>群系、天气、时间、海拔、方块热源和装备共同影响体温；过冷或过热会造成伤害。湿度随降雨、游泳和炎热环境变化，并影响体温变化速度。扩展可以通过 JavaScript 或 Java API 注册群系效果与热源。</p>
+<h3 id="冷热水与冰窖">冷热水与冰窖</h3>
+<p>把水瓶放在点燃的营火上烤制可以得到<strong>热水</strong>；把水瓶放进寒冷群系或冰窖里的箱子/木桶，会逐渐变成<strong>冷水</strong>。两者都像药水一样饮用并返还玻璃瓶。</p>
+<ul>
+<li><strong>热水</strong>：把体温向舒适范围提升 5°C（结果限制在 34–37°C），随后固定维持 45 秒；期间 HUD 温度条会显示剩余秒数，结束后恢复环境计算。</li>
+<li><strong>冷水</strong>：把体温向舒适范围降低 5°C（结果限制在 35–38°C），同样固定维持 45 秒。</li>
+<li><strong>冰窖</strong>：至少 3×3×3 的密闭房间，门、活板门和栅栏门可以作为边界；房间内部与墙体中的冰/雪数量超过内部体积的 10% 时生效。冰窖会持续降低玩家的环境温度。</li>
+<li><strong>冷光源</strong>：只允许海晶灯、红石灯和萤石灯。其他光源会让冰窖失效并弹出 toast 提示，同时冰块与雪会逐渐融化。</li>
+</ul>
+<p>冰窖检测使用洪泛填充（最大 4096 格），只在玩家身处房间内时扫描并限频提示；扩展不需要额外注册冰窖方块。</p>
 <h3 id="理智">理智</h3>
 <p>黑暗、夜晚、怪物、洞穴和睡眠影响理智。理智过低会出现视野与音效干扰，睡眠可以恢复理智。灵魂附魔与灵魂疾行会消耗或恢复理智。</p>
 <h3 id="幸运">幸运</h3>
