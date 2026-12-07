@@ -344,6 +344,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#官方扩展食物腐烂" class="md-nav__link">
+    <span class="md-ellipsis">
+      官方扩展：食物腐烂
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#java-扩展" class="md-nav__link">
     <span class="md-ellipsis">
       Java 扩展
@@ -474,6 +483,15 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#官方扩展食物腐烂" class="md-nav__link">
+    <span class="md-ellipsis">
+      官方扩展：食物腐烂
+    </span>
+  </a>
   
 </li>
       
@@ -613,10 +631,71 @@
 <td><code>SE.registerHeatSource({ block, strength, litOnly })</code></td>
 <td>使用方块 ID。强度大于 0 且不超过 3；<code>litOnly: true</code> 要求方块具有已点亮的 <code>lit</code> 状态。</td>
 </tr>
+<tr>
+<td><code>SE.registerFoodSpoilage({ lifetimeTicks, coldPercent, meatResult, vegetableResult, meatItems, exemptItems, lifetimes })</code></td>
+<td>启用食物腐烂。必须与 <code>registerAddon</code> 同时调用；只有一个扩展可以注册。</td>
+</tr>
 </tbody>
 </table>
 <h3 id="执行约束">执行约束</h3>
 <p>注册函数在启动时调用。脚本只能通过上述接口访问玩家和 SE 功能。启动脚本失败时整包不注册；移动回调抛出错误或超出指令限制时，会记录并停用该回调。</p>
+<h2 id="官方扩展食物腐烂">官方扩展：食物腐烂</h2>
+<p>官方扩展 <code>FoodSpoilage-1.0.0.zip</code> 放进 <code>se/</code> 后，食物会随时间变质：</p>
+<ul>
+<li>默认在 <strong>3 个游戏日</strong>（72,000 tick）后腐烂；肉类和鱼类变成<strong>腐肉</strong>，其他食物变成<strong>毒马铃薯</strong>。</li>
+<li>小麦、胡萝卜、马铃薯、甜菜根、种子等初级农作物不会腐烂；腐肉、蜘蛛眼、毒马铃薯、金苹果、金胡萝卜、蜂蜜瓶等也默认排除。</li>
+<li>食物放在<strong>寒冷群系</strong>或<strong>冰窖</strong>里的箱子、木桶、潜影盒中时，腐烂速度降为 25%。</li>
+<li>物品提示中会显示“新鲜度”百分比。</li>
+<li>只处理玩家背包，以及玩家附近已加载区块中的箱子、木桶和潜影盒；未加载区块里的食物不会变化。</li>
+</ul>
+<p><code>config/food_spoilage.json</code> 字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lifetime_ticks</code></td>
+<td><code>72000</code></td>
+<td>常温下腐烂所需的 tick 数。</td>
+</tr>
+<tr>
+<td><code>cold_percent</code></td>
+<td><code>25</code></td>
+<td>冷藏时的腐烂速度百分比（1–100）。</td>
+</tr>
+<tr>
+<td><code>meat_result</code></td>
+<td><code>minecraft:rotten_flesh</code></td>
+<td>肉类/鱼类的腐烂产物。</td>
+</tr>
+<tr>
+<td><code>vegetable_result</code></td>
+<td><code>minecraft:poisonous_potato</code></td>
+<td>其他食物的腐烂产物。</td>
+</tr>
+<tr>
+<td><code>meat_items</code></td>
+<td><code>[]</code></td>
+<td>额外视为肉类的物品 ID。</td>
+</tr>
+<tr>
+<td><code>exempt_items</code></td>
+<td>见默认配置</td>
+<td>永不腐烂的物品 ID。</td>
+</tr>
+<tr>
+<td><code>lifetimes</code></td>
+<td><code>{}</code></td>
+<td>单个物品的寿命覆盖，例如 <code>{"minecraft:cooked_beef": 96000}</code>。</td>
+</tr>
+</tbody>
+</table>
+<p>修改 ZIP 内的 <code>config/food_spoilage.json</code> 并替换 ZIP 后，需要重启游戏或服务端。该扩展依赖核心的 <code>SE.registerFoodSpoilage</code>，需要 SE 1.2.2 或更新版本；旧版本会跳过扩展并在日志中说明。</p>
 <h2 id="java-扩展">Java 扩展</h2>
 <p>如果扩展本身是一个 Fabric / NeoForge 模组，可以直接使用 Java API，而不需要 ZIP 打包。见 <a href="java-api.html">Java API</a>。</p>
 

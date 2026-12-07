@@ -379,6 +379,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#食物腐烂官方扩展包" class="md-nav__link">
+    <span class="md-ellipsis">
+      食物腐烂（官方扩展包）
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -605,6 +614,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#食物腐烂官方扩展包" class="md-nav__link">
+    <span class="md-ellipsis">
+      食物腐烂（官方扩展包）
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -647,7 +665,7 @@
 <p><strong>生存要素（Survival Elements）</strong> 是面向 Minecraft <strong>26.3</strong> 的生存向模组，同时支持 <strong>Fabric</strong> 与 <strong>NeoForge</strong>。本页面向扩展开发者，介绍可用的扩展方式、数据与配置位置，以及各模块的行为约定。</p>
 <div class="admonition info">
 <p class="admonition-title">玩家安装说明</p>
-<p>普通玩家请直接从 <a href="https://github.com/EastCation/survival-elements/releases">GitHub Releases</a> 或 <a href="https://modrinth.com/mod/survival-elements">Modrinth</a> 下载对应加载器的 JAR。当前版本为 <strong>1.2.1</strong>。</p>
+<p>普通玩家请直接从 <a href="https://github.com/EastCation/survival-elements/releases">GitHub Releases</a> 或 <a href="https://modrinth.com/mod/survival-elements">Modrinth</a> 下载对应加载器的 JAR。当前版本为 <strong>1.2.2</strong>。</p>
 </div>
 <h2 id="环境要求">环境要求</h2>
 <table>
@@ -713,6 +731,11 @@
 <td>Java API</td>
 <td>独立的 Fabric / NeoForge 模组在初始化阶段注册内容</td>
 <td><a href="java-api.html">Java API</a></td>
+</tr>
+<tr>
+<td>官方食物腐烂扩展</td>
+<td>食物随时间变质，肉类变腐肉，冰窖延缓腐烂</td>
+<td><a href="addons.html">ZIP 扩展包</a></td>
 </tr>
 <tr>
 <td>倒下的树模块</td>
@@ -789,6 +812,8 @@
 <p>冰窖、倒树和灵魂附魔没有对应的原版触发器，由服务端在事件发生时授予；其余条目使用原版 <code>consume_item</code> 与 <code>inventory_changed</code> 触发器。</p>
 <h3 id="倒下的树">倒下的树</h3>
 <p>玩家用工具破坏自然树最底部的原木时，整棵树绕树桩倒下，落地后才生成掉落物。爆炸、活塞、命令和自然生成都不会触发，玩家建造的木质结构不会被推倒。详见 <a href="falling-trees.html">倒下的树</a>。</p>
+<h3 id="食物腐烂官方扩展包">食物腐烂（官方扩展包）</h3>
+<p>把官方 <code>FoodSpoilage</code> 扩展放进 <code>se/</code>，食物会随时间变质：肉类和鱼类变成腐肉，其他食物变成毒马铃薯；小麦、胡萝卜、马铃薯等初级农作物和种子不会腐烂。放在寒冷群系或冰窖里的箱子、木桶和潜影盒中可把腐烂速度降到 1/4。详见 <a href="addons.html">ZIP 扩展包</a>。</p>
 <h2 id="从源码构建">从源码构建</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">$env:JAVA_HOME</span><span class="p">=</span><span class="s1">&#39;&lt;JDK 25 路径&gt;&#39;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">gradle</span> <span class="n">build</span>
