@@ -362,6 +362,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#游戏进度" class="md-nav__link">
+    <span class="md-ellipsis">
+      游戏进度
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#倒下的树" class="md-nav__link">
     <span class="md-ellipsis">
       倒下的树
@@ -579,6 +588,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#游戏进度" class="md-nav__link">
+    <span class="md-ellipsis">
+      游戏进度
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#倒下的树" class="md-nav__link">
     <span class="md-ellipsis">
       倒下的树
@@ -629,7 +647,7 @@
 <p><strong>生存要素（Survival Elements）</strong> 是面向 Minecraft <strong>26.3</strong> 的生存向模组，同时支持 <strong>Fabric</strong> 与 <strong>NeoForge</strong>。本页面向扩展开发者，介绍可用的扩展方式、数据与配置位置，以及各模块的行为约定。</p>
 <div class="admonition info">
 <p class="admonition-title">玩家安装说明</p>
-<p>普通玩家请直接从 <a href="https://github.com/EastCation/survival-elements/releases">GitHub Releases</a> 或 <a href="https://modrinth.com/mod/survival-elements">Modrinth</a> 下载对应加载器的 JAR。当前版本为 <strong>1.1.0</strong>。</p>
+<p>普通玩家请直接从 <a href="https://github.com/EastCation/survival-elements/releases">GitHub Releases</a> 或 <a href="https://modrinth.com/mod/survival-elements">Modrinth</a> 下载对应加载器的 JAR。当前版本为 <strong>1.2.0</strong>。</p>
 </div>
 <h2 id="环境要求">环境要求</h2>
 <table>
@@ -758,6 +776,17 @@
 <p>灵魂附魔台用理智和经验为装备追加一级附魔。服务端会校验物品、理智与等级，兼容原版附魔上限；附魔列表由服务端下发，扩展可以注册新的可附魔条目。</p>
 <h3 id="生存-hud">生存 HUD</h3>
 <p>生命、饥饿/饱食、护甲、氧气、温度、湿度、理智与幸运条。兼容模式下生命、饥饿、护甲、氧气保留原版显示。</p>
+<h3 id="游戏进度">游戏进度</h3>
+<p>模组添加独立的“生存要素”进度页签。进入世界后自动解锁根进度，其余条目记录主要玩法里程碑：</p>
+<ul>
+<li><strong>暖身一饮</strong>：在营火上烤热一瓶水并喝下。</li>
+<li><strong>透心凉</strong>：在寒冷群系或冰窖里冷藏一瓶水并喝下。</li>
+<li><strong>冰窖</strong>：让一间装满冰或雪的密闭房间成为冰窖。</li>
+<li><strong>顺山倒</strong>：砍倒自然树最底部的原木，让整棵树倒下。</li>
+<li><strong>灵魂附魔</strong>：用理智和经验为装备追加一级附魔。</li>
+<li><strong>幸运护符</strong>：获得一枚幸运护符。</li>
+</ul>
+<p>冰窖、倒树和灵魂附魔没有对应的原版触发器，由服务端在事件发生时授予；其余条目使用原版 <code>consume_item</code> 与 <code>inventory_changed</code> 触发器。</p>
 <h3 id="倒下的树">倒下的树</h3>
 <p>玩家用工具破坏自然树最底部的原木时，整棵树绕树桩倒下，落地后才生成掉落物。爆炸、活塞、命令和自然生成都不会触发，玩家建造的木质结构不会被推倒。详见 <a href="falling-trees.html">倒下的树</a>。</p>
 <h2 id="从源码构建">从源码构建</h2>
